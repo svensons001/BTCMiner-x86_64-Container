@@ -1,5 +1,7 @@
 # BTC Miner x86_64 Container
 
+> **Experimental software:** This repository packages an experimental BTC mining project for testing and development. It is not production-ready.
+
 Single-service amd64 Docker packaging for the experimental Stratum V2 CPU miner observed in one representative running container on Serenity Proxmox LXC 100. The source LXC hosted a 250-worker stack; this repository intentionally contains only one reusable service.
 
 The repository uses the btcminer-sv2 0.1.1-7 amd64 package and the LAN bridge/entrypoint used by the selected container. It does **not** copy the container's settings volume, environment file, live endpoint, worker identity, container address, logs, or the 250-service Compose file. The running LXC and mining workload were left unchanged.
