@@ -1,0 +1,30 @@
+services:
+  miner:
+    platform: linux/amd64
+    build:
+      context: .
+    image: btcminer-x86_64:0.1.1-7
+    restart: unless-stopped
+    cpus: ${BTCMINER_CPU_LIMIT:-0.025}
+    environment:
+      BTCMINER_ENDPOINT: ${BTCMINER_ENDPOINT:?Set BTCMINER_ENDPOINT in .env}
+      BTCMINER_WORKER: ${BTCMINER_WORKER:?Set a unique BTCMINER_WORKER in .env}
+      BTCMINER_AUTOSTART: ${BTCMINER_AUTOSTART:-false}
+      BTCMINER_BRIDGE_HOST: 0.0.0.0
+      BTCMINER_BRIDGE_PORT: "8088"
+      BTCMINER_BRIDGE_ALLOWED_CLIENT_CIDRS: ${BTCMINER_BRIDGE_ALLOWED_CLIENT_CIDRS:-127.0.0.1/32,::1/128}
+      BTCMINER_BRIDGE_TELEMETRY_ALLOWED_CLIENT_CIDRS: ${BTCMINER_BRIDGE_TELEMETRY_ALLOWED_CLIENT_CIDRS:-}
+      BTCMINER_DEVICE_MODEL: ${BTCMINER_DEVICE_MODEL:-Linux Docker x86_64}
+    volumes:
+      - miner-data:/var/lib/btcminer-sv2
+    networks:
+      mining:
+        ipv4_address: ${BTCMINER_CONTAINER_IP:?Set BTCMINER_CONTAINER_IP in .env}
+
+networks:
+  mining:
+    external: true
+    name: ${MINING_NETWORK_NAME:?Set MINING_NETWORK_NAME in .env}
+
+volumes:
+  miner-data:
