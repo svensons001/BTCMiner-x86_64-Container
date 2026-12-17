@@ -47,4 +47,4 @@ The named miner-data volume stores endpoint, worker, and autostart settings. Kee
 
 ## License
 
-The root MIT license applies to the Docker packaging and documentation authored for this repository. The bundled miner package and package-origin files retain their separate MIT copyright and license; see THIRD_PARTY_NOTICES.md.
+The root PolyForm Noncommercial License 1.0.0 applies to the Docker packaging and documentation authored for this repository. The bundled miner package and package-origin files retain their separate MIT copyright and license; see THIRD_PARTY_NOTICES.md.
